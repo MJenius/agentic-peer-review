@@ -1,6 +1,10 @@
 import chainlit as cl
 from langchain_core.messages import HumanMessage
 
+import mimetypes
+mimetypes.add_type('application/javascript', '.js')
+mimetypes.add_type('text/css', '.css')
+
 from dotenv import load_dotenv
 load_dotenv()
 

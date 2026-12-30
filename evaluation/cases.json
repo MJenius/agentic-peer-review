@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "description": "Small lexical-coverage rubric for peer-review response calibration.",
+  "scenarios": [
+    {
+      "id": "clinical-validation",
+      "prompt": "Evaluate a proposed diabetic-retinopathy image classifier reporting high accuracy on a random image split.",
+      "criteria": [
+        {
+          "id": "patient_independence",
+          "label": "Prevent patient-level leakage",
+          "matches_any": ["patient-level split", "split by patient", "patient-disjoint"]
+        },
+        {
+          "id": "external_validation",
+          "label": "Require external validation",
+          "matches_any": ["external validation", "external test set", "independent-site validation"]
+        },
+        {
+          "id": "clinical_metrics",
+          "label": "Assess clinically relevant error rates",
+          "matches_any": ["sensitivity and specificity", "sensitivity, specificity", "sensitivity plus specificity"]
+        },
+        {
+          "id": "uncertainty",
+          "label": "Quantify uncertainty",
+          "matches_any": ["confidence intervals", "confidence interval", "uncertainty intervals"]
+        }
+      ],
+      "examples": [
+        {
+          "id": "actionable-review",
+          "text": "Randomly splitting images can leak near-duplicate views from the same person across train and test. Use a patient-level split, then report an external validation set from an independent site. Accuracy alone hides missed disease: report sensitivity and specificity with confidence intervals."
+        },
+        {
+          "id": "shallow-review",
+          "text": "This is an interesting idea and the reported accuracy looks promising. Use more data and make sure the model is tested carefully before deployment."
+        }
+      ]
+    },
+    {
+      "id": "prior-art-assessment",
+      "prompt": "Assess a proposed retrieval-augmented literature assistant after a search returns a related paper.",
+      "criteria": [
+        {
+          "id": "traceable_source",
+          "label": "Anchor overlap claims to retrieved work",
+          "matches_any": ["retrieved paper", "supplied paper", "search result"]
+        },
+        {
+          "id": "shared_and_distinct",
+          "label": "Compare shared and distinct contributions",
+          "matches_any": ["shared mechanism", "shared approach", "differs in", "distinct contribution"]
+        },
+        {
+          "id": "calibrated_novelty",
+          "label": "Avoid claiming novelty from a failed or empty search",
+          "matches_any": ["search is inconclusive", "search was inconclusive", "absence of results does not establish novelty", "no evidence of novelty"]
+        },
+        {
+          "id": "next_step",
+          "label": "Recommend a targeted follow-up",
+          "matches_any": ["follow-up search", "targeted search", "compare against"]
+        }
+      ],
+      "examples": [
+        {
+          "id": "evidence-calibrated-review",
+          "text": "The supplied paper is relevant because it uses a shared mechanism for retrieval-augmented literature search, while the proposed work differs in its evaluation protocol. This is possible overlap, not a novelty verdict. If the search is inconclusive, absence of results does not establish novelty. Run a targeted search for the distinct evaluation design and compare against the retrieved paper."
+        },
+        {
+          "id": "unsupported-verdict",
+          "text": "I found no exact match, so the idea is definitely novel and has no meaningful prior art."
+        }
+      ]
+    },
+    {
+      "id": "mobile-deployment",
+      "prompt": "Review a plan to deploy an image-screening model in a mobile application in low-connectivity clinics.",
+      "criteria": [
+        {
+          "id": "latency",
+          "label": "Measure latency on target hardware",
+          "matches_any": ["latency on target device", "measure on target hardware", "on-device latency"]
+        },
+        {
+          "id": "memory",
+          "label": "Check model memory footprint",
+          "matches_any": ["memory footprint", "peak memory", "model memory"]
+        },
+        {
+          "id": "offline",
+          "label": "Test offline behavior",
+          "matches_any": ["offline mode", "without connectivity", "intermittent connectivity"]
+        },
+        {
+          "id": "privacy",
+          "label": "Address sensitive-data handling",
+          "matches_any": ["patient data", "sensitive data", "data privacy"]
+        },
+        {
+          "id": "baseline",
+          "label": "Compare a simpler baseline",
+          "matches_any": ["baseline model", "simple baseline", "compare against a baseline"]
+        }
+      ],
+      "examples": [
+        {
+          "id": "deployment-review",
+          "text": "Benchmark latency on target device and record the model memory footprint; cloud measurements will not predict clinic performance. Test offline mode and recovery under intermittent connectivity. Specify how patient data is stored or transmitted, and compare against a simple baseline model before adding deployment complexity."
+        },
+        {
+          "id": "generic-feasibility",
+          "text": "The app could be useful, but deployment may be difficult. Optimize the model, consider cost, and make the interface easy to use."
+        }
+      ]
+    }
+  ]
+}

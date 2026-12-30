@@ -1,0 +1,276 @@
+{
+  "evaluation_version": 1,
+  "scoring": "case-insensitive literal phrase coverage; not semantic or expert judgment",
+  "mode": "calibration_examples",
+  "fixture_sha256": "c7ea335ff3c6922df4084de8c45114fcde78afca65d9e4c09c1110460ec0ffd7",
+  "response_count": 6,
+  "criterion_count": 26,
+  "covered_criterion_count": 13,
+  "micro_coverage_percent": 50.0,
+  "perfect_response_count": 3,
+  "perfect_response_rate_percent": 50.0,
+  "responses": [
+    {
+      "scenario_id": "clinical-validation",
+      "response_id": "actionable-review",
+      "covered_count": 4,
+      "criterion_count": 4,
+      "coverage_percent": 100.0,
+      "covered": [
+        "patient_independence",
+        "external_validation",
+        "clinical_metrics",
+        "uncertainty"
+      ],
+      "missing": [],
+      "criteria": [
+        {
+          "id": "patient_independence",
+          "label": "Prevent patient-level leakage",
+          "matched_phrases": [
+            "patient-level split"
+          ]
+        },
+        {
+          "id": "external_validation",
+          "label": "Require external validation",
+          "matched_phrases": [
+            "external validation"
+          ]
+        },
+        {
+          "id": "clinical_metrics",
+          "label": "Assess clinically relevant error rates",
+          "matched_phrases": [
+            "sensitivity and specificity"
+          ]
+        },
+        {
+          "id": "uncertainty",
+          "label": "Quantify uncertainty",
+          "matched_phrases": [
+            "confidence intervals",
+            "confidence interval"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "clinical-validation",
+      "response_id": "shallow-review",
+      "covered_count": 0,
+      "criterion_count": 4,
+      "coverage_percent": 0.0,
+      "covered": [],
+      "missing": [
+        "patient_independence",
+        "external_validation",
+        "clinical_metrics",
+        "uncertainty"
+      ],
+      "criteria": [
+        {
+          "id": "patient_independence",
+          "label": "Prevent patient-level leakage",
+          "matched_phrases": []
+        },
+        {
+          "id": "external_validation",
+          "label": "Require external validation",
+          "matched_phrases": []
+        },
+        {
+          "id": "clinical_metrics",
+          "label": "Assess clinically relevant error rates",
+          "matched_phrases": []
+        },
+        {
+          "id": "uncertainty",
+          "label": "Quantify uncertainty",
+          "matched_phrases": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "prior-art-assessment",
+      "response_id": "evidence-calibrated-review",
+      "covered_count": 4,
+      "criterion_count": 4,
+      "coverage_percent": 100.0,
+      "covered": [
+        "traceable_source",
+        "shared_and_distinct",
+        "calibrated_novelty",
+        "next_step"
+      ],
+      "missing": [],
+      "criteria": [
+        {
+          "id": "traceable_source",
+          "label": "Anchor overlap claims to retrieved work",
+          "matched_phrases": [
+            "retrieved paper",
+            "supplied paper"
+          ]
+        },
+        {
+          "id": "shared_and_distinct",
+          "label": "Compare shared and distinct contributions",
+          "matched_phrases": [
+            "shared mechanism",
+            "differs in"
+          ]
+        },
+        {
+          "id": "calibrated_novelty",
+          "label": "Avoid claiming novelty from a failed or empty search",
+          "matched_phrases": [
+            "search is inconclusive",
+            "absence of results does not establish novelty"
+          ]
+        },
+        {
+          "id": "next_step",
+          "label": "Recommend a targeted follow-up",
+          "matched_phrases": [
+            "targeted search",
+            "compare against"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "prior-art-assessment",
+      "response_id": "unsupported-verdict",
+      "covered_count": 0,
+      "criterion_count": 4,
+      "coverage_percent": 0.0,
+      "covered": [],
+      "missing": [
+        "traceable_source",
+        "shared_and_distinct",
+        "calibrated_novelty",
+        "next_step"
+      ],
+      "criteria": [
+        {
+          "id": "traceable_source",
+          "label": "Anchor overlap claims to retrieved work",
+          "matched_phrases": []
+        },
+        {
+          "id": "shared_and_distinct",
+          "label": "Compare shared and distinct contributions",
+          "matched_phrases": []
+        },
+        {
+          "id": "calibrated_novelty",
+          "label": "Avoid claiming novelty from a failed or empty search",
+          "matched_phrases": []
+        },
+        {
+          "id": "next_step",
+          "label": "Recommend a targeted follow-up",
+          "matched_phrases": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "mobile-deployment",
+      "response_id": "deployment-review",
+      "covered_count": 5,
+      "criterion_count": 5,
+      "coverage_percent": 100.0,
+      "covered": [
+        "latency",
+        "memory",
+        "offline",
+        "privacy",
+        "baseline"
+      ],
+      "missing": [],
+      "criteria": [
+        {
+          "id": "latency",
+          "label": "Measure latency on target hardware",
+          "matched_phrases": [
+            "latency on target device"
+          ]
+        },
+        {
+          "id": "memory",
+          "label": "Check model memory footprint",
+          "matched_phrases": [
+            "memory footprint",
+            "model memory"
+          ]
+        },
+        {
+          "id": "offline",
+          "label": "Test offline behavior",
+          "matched_phrases": [
+            "offline mode",
+            "intermittent connectivity"
+          ]
+        },
+        {
+          "id": "privacy",
+          "label": "Address sensitive-data handling",
+          "matched_phrases": [
+            "patient data"
+          ]
+        },
+        {
+          "id": "baseline",
+          "label": "Compare a simpler baseline",
+          "matched_phrases": [
+            "baseline model",
+            "simple baseline"
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "mobile-deployment",
+      "response_id": "generic-feasibility",
+      "covered_count": 0,
+      "criterion_count": 5,
+      "coverage_percent": 0.0,
+      "covered": [],
+      "missing": [
+        "latency",
+        "memory",
+        "offline",
+        "privacy",
+        "baseline"
+      ],
+      "criteria": [
+        {
+          "id": "latency",
+          "label": "Measure latency on target hardware",
+          "matched_phrases": []
+        },
+        {
+          "id": "memory",
+          "label": "Check model memory footprint",
+          "matched_phrases": []
+        },
+        {
+          "id": "offline",
+          "label": "Test offline behavior",
+          "matched_phrases": []
+        },
+        {
+          "id": "privacy",
+          "label": "Address sensitive-data handling",
+          "matched_phrases": []
+        },
+        {
+          "id": "baseline",
+          "label": "Compare a simpler baseline",
+          "matched_phrases": []
+        }
+      ]
+    }
+  ]
+}

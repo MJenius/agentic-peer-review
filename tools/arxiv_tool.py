@@ -31,7 +31,7 @@ def search_arxiv(query: str, max_results: int = 3) -> List[dict]:
                 source="ArXiv",
                 citation_count=0
             )
-            results.append(paper.dump()) 
+            results.append(paper.model_dump())
         
         return results
     

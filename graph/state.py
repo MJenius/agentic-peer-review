@@ -15,8 +15,8 @@ class GraphState(TypedDict):
                   are appended to this list.
         next_speaker: The name of the agent (node) that the Supervisor has 
                       decided should speak next.
-        debate_round: A counter to track how many back-and-forth turns have 
-                      occurred. Used to enforce a limit (e.g., max 5 turns).
+        debate_round: A counter to track how many completed specialist turns have
+                      occurred. Used to enforce a limit (10 specialist turns).
     """
 
     messages: Annotated[List[BaseMessage], add_messages]
@@ -24,3 +24,4 @@ class GraphState(TypedDict):
     # Metadata for supervisor logic
     next_speaker: str
     debate_round: int
+    current_speaker: str

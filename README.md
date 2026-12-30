@@ -2,7 +2,7 @@
 
 **A Multi-Agent System for Rigorous Research Idea Validation**
 
-![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-green) ![LangGraph](https://img.shields.io/badge/LangGraph-0.1-orange) ![Gemini](https://img.shields.io/badge/Google%20Gemini-2.0-blueviolet)
+![License](https://img.shields.io/badge/license-MIT-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-green) ![LangGraph](https://img.shields.io/badge/LangGraph-0.1-orange) ![Groq](https://img.shields.io/badge/Groq-GPT--OSS--120B-blueviolet)
 
 This project implements a **"Socratic Peer Review Ring"** where multiple AI agents, each with a distinct persona and goal, debate your research ideas in real-time. Instead of a simple "yes/no" feedback loop, the system simulates a rigorous academic defense to help you identify novelty, technical debt, and logical fallacies before you write a single line of code.
 
@@ -91,3 +91,49 @@ The system consists of six specialized agents, each with a distinct role and set
 
 
 
+
+## Runtime and offline verification
+
+The checked-in implementation uses LangChain's `ChatGroq` provider with
+`openai/gpt-oss-120b`; it does not currently invoke Gemini. Set
+`GROQ_API_KEY` in your local environment to run the Chainlit application.
+
+Each completed specialist turn increments the same bounded debate counter
+(maximum 10 turns). Unsupported supervisor routes end safely; literature
+search returns a matching tool result for every call, including unknown tools
+and failures. Search synthesis uses the unbound model, so it cannot make
+recursive tool calls. Missing search evidence is not proof of novelty.
+
+Run the credential-free regression tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+These tests use stubbed model and tool responses; they cover turn limits,
+compiled-graph termination, invalid routes, tool-call IDs and failures, and
+tool-free synthesis. They do not measure live-model quality or actual novelty.
+
+Run the deterministic review-quality rubric:
+
+```bash
+python -m evaluation.evaluate
+```
+
+The command writes `evaluation/results.json` and prints the same results.
+`evaluation/cases.json` contains three review scenarios and paired calibration
+examples; the report includes phrase-coverage and perfect-response rates plus
+a SHA-256 digest of the rubric input. To score model outputs, provide a JSON
+object mapping scenario IDs to arrays of `{"id": "run-name", "text": "..."}`:
+
+```bash
+python -m evaluation.evaluate --responses path\to\responses.json --output evaluation\candidate-results.json
+```
+
+This is a reproducible lexical-coverage proxy, not a semantic or expert
+assessment. The bundled examples only verify that the rubric distinguishes
+actionable, calibrated responses from shallow controls; live response quality
+requires collecting outputs and human/expert review.
+
+The existing team/agent role descriptions and screenshot content are
+preserved. No contributor identities are inferred from the model provider.
